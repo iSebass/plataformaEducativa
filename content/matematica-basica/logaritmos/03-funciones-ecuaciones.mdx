@@ -1,0 +1,319 @@
+---
+id: mb-log-03
+titulo: "Fase 3: funciones y ecuaciones logarítmicas"
+curso: matematica-basica
+tipo: guia
+unidad: Logaritmos
+orden: 3
+---
+
+import taller from './talleres/taller_funciones_ecuaciones_01_logaritmos.pdf?url'
+
+# Fase 3: funciones y ecuaciones logarítmicas
+
+Estudia la función logarítmica (dominio, gráfica y comportamiento) y aprende a resolver ecuaciones logarítmicas verificando siempre las soluciones.
+
+## La función logarítmica
+
+Una función logarítmica tiene la forma
+
+$$
+f(x) = \log_b(x), \qquad b > 0,\ b \neq 1
+$$
+
+La variable $x$ es el argumento y debe ser estrictamente positiva.
+
+| Característica | Valor |
+| --- | --- |
+| Dominio | $(0, +\infty)$ |
+| Rango | $(-\infty, +\infty)$ |
+| Asíntota vertical | $x = 0$ |
+| Corte con el eje $x$ | $(1, 0)$ |
+
+## Comportamiento según la base
+
+| | Base $b > 1$ | Base $0 < b < 1$ |
+| --- | --- | --- |
+| Monotonía | Creciente en todo el dominio | Decreciente en todo el dominio |
+| Cuando $x$ aumenta | $f(x)$ aumenta | $f(x)$ disminuye |
+| Ejemplos | $\log_2(x)$, $\log_{10}(x)$, $\ln(x)$ | $\log_{0.5}(x)$, $\log_{0.1}(x)$ |
+
+Para cualquier base válida la gráfica pasa por tres puntos clave: $(1, 0)$, que es el corte con el eje $x$; $(b, 1)$, un paso arriba; y $\left(\tfrac{1}{b}, -1\right)$, un paso abajo.
+
+## Explorador de la gráfica
+
+Mueve el deslizador para cambiar la base $b$ y observa cómo cambian la curva, los puntos clave y las características de la función.
+
+<LogGraphExplorer />
+
+Transformaciones de la función:
+
+| Función | Efecto sobre la gráfica |
+| --- | --- |
+| $f(x) = \log_b(x) + k$ | Desplazamiento vertical: sube con $+k$ y baja con $-k$ |
+| $f(x) = \log_b(x - h)$ | Desplazamiento horizontal: la asíntota pasa a $x = h$ |
+| $f(x) = -\log_b(x)$ | Reflexión sobre el eje $x$ |
+| $f(x) = \log_b(-x)$ | Reflexión sobre el eje $y$: el dominio pasa a $(-\infty, 0)$ |
+| $f(x) = k \cdot \log_b(x)$ | Estiramiento vertical si $k > 1$, compresión si $0 < k < 1$ |
+| $f(x) = \log_b(kx)$ | Compresión o expansión horizontal |
+
+## Ecuaciones logarítmicas
+
+En una ecuación logarítmica la incógnita está dentro de un logaritmo. Se resuelven con la relación entre logaritmos y potencias y con las propiedades de la Fase 2.
+
+| Tipo | Forma | Método | Ejemplo |
+| --- | --- | --- | --- |
+| Directa | $\log_b(x) = c$ | Pasar a forma exponencial: $x = b^c$ | $\log_2(x) = 5 \Rightarrow x = 32$ |
+| Con propiedades | $\log_b(A) + \log_b(B) = c$ | Condensar y luego pasar a forma exponencial | $\log(x) + \log(x - 3) = 1$ |
+| Igualdad de logaritmos | $\log_b(A) = \log_b(B)$ | Igualar los argumentos: $A = B$ | $\log_3(x^2) = \log_3(9x - 18)$ |
+| Cuadrática logarítmica | $[\log_b(x)]^2 + k\log_b(x) = c$ | Sustituir $u = \log_b(x)$ y resolver la cuadrática | $[\log(x)]^2 - \log(x) - 2 = 0$ |
+
+<Callout tipo="importante" titulo="Regla de oro: siempre verificar">
+  Pueden aparecer soluciones extrañas, que hacen inválido algún logaritmo. Sustituye cada solución en la ecuación original y comprueba que todos los argumentos sean positivos. Por ejemplo, $\log(x) + \log(x + 3) = 1$ lleva a $x^2 + 3x - 10 = 0$, con $x = 2$ o $x = -5$; pero $x = -5$ da $\log(-5)$, así que se descarta.
+</Callout>
+
+## Calentamiento rápido
+
+<QuickCheck id="mb-log-03-c1" pregunta="¿Cuál es el dominio de la función?" formula={"f(x) = \\log_3(2x - 6)"} opciones={["x > 3", "x > 6", "x > 2"]} correcta={0} pista="Despeja la condición 2x − 6 > 0.">
+  El argumento debe ser positivo: $2x - 6 > 0 \Rightarrow x > 3$.
+</QuickCheck>
+
+<QuickCheck id="mb-log-03-c2" pregunta="Resuelve la ecuación directa:" formula={"\\log_4(x) = 3"} opciones={["12", "64", "7"]} correcta={1} pista="Pasa a forma exponencial: x = 4 elevado a 3.">
+  En forma exponencial: $x = 4^3 = 64$.
+</QuickCheck>
+
+<QuickCheck id="mb-log-03-c3" pregunta="Al resolver la ecuación, ¿cuál es la solución válida?" formula={"\\log(x) + \\log(x+3) = 1"} opciones={["x = 2", "x = -5", "x = 5"]} correcta={0} pista="Verifica los argumentos: x = −5 haría log(−5), que no existe.">
+  Queda $x^2 + 3x - 10 = 0 \Rightarrow (x + 5)(x - 2) = 0$. Solo $x = 2$ deja los argumentos positivos.
+</QuickCheck>
+
+## Ejemplos resueltos
+
+Intenta cada ejercicio antes de abrir la solución.
+
+### A. Evaluación de funciones logarítmicas
+
+*Nivel inicial.* Sustituye el valor en la función y calcula su imagen.
+
+<Ejemplo titulo={"Evaluar una función logarítmica básica"} dado={"f(x) = \\log_2(x)"} hallar={"f(8)"} resultado={"f(8) = 3"}>
+
+1. Reemplazamos $x = 8$ en $f(x) = \log_2(x)$.
+2. Buscamos el exponente $y$ tal que $2^y = 8$.
+3. Sabemos que $2^3 = 8$.
+4. Por tanto, $f(8) = \log_2(8) = 3$.
+
+</Ejemplo>
+
+<Ejemplo titulo={"Evaluar con argumento fraccionario"} dado={"g(x) = \\log_3(x)"} hallar={"g\\!\\left(\\tfrac{1}{9}\\right)"} resultado={"g\\!\\left(\\tfrac{1}{9}\\right) = -2"}>
+
+1. Reemplazamos $x = \tfrac{1}{9}$.
+2. Buscamos $y$ tal que $3^y = \tfrac{1}{9} = 3^{-2}$.
+3. Igualando exponentes: $y = -2$.
+4. $g\!\left(\tfrac{1}{9}\right) = \log_3\!\left(\tfrac{1}{9}\right) = -2$.
+
+</Ejemplo>
+
+<Ejemplo titulo={"Evaluar logaritmo decimal (base 10)"} dado={"h(x) = \\log(x)"} hallar={"h(0.001)"} resultado={"h(0.001) = -3"}>
+
+1. El logaritmo sin base explícita tiene base $10$.
+2. Buscamos $y$ tal que $10^y = 0.001 = 10^{-3}$.
+3. Por tanto $y = -3$.
+4. $h(0.001) = \log(0.001) = -3$.
+
+</Ejemplo>
+
+<Ejemplo titulo={"Evaluar logaritmo natural (ln)"} dado={"p(x) = \\ln(x)"} hallar={"p(e^5)"} resultado={"p(e^5) = 5"}>
+
+1. $\ln(x) = \log_e(x)$ tiene base $e \approx 2.718$.
+2. Buscamos $y$ tal que $e^y = e^5$.
+3. Igualando: $y = 5$.
+4. $p(e^5) = \ln(e^5) = 5$.
+
+</Ejemplo>
+
+### B. Dominio de funciones logarítmicas
+
+*Nivel básico a intermedio.* El dominio son los valores de $x$ que dejan el argumento estrictamente positivo.
+
+<Ejemplo titulo={"Dominio con argumento lineal"} dado={"f(x) = \\log_4(2x - 6)"} hallar={"\\text{Dom}(f)"} resultado={"\\text{Dom}(f) = (3,\\, +\\infty)"}>
+
+1. El argumento debe ser positivo: $2x - 6 > 0$.
+2. Despejamos: $2x > 6 \Rightarrow x > 3$.
+3. El dominio es el conjunto $x > 3$.
+
+**Nota:** El punto $x = 3$ NO pertenece al dominio porque haría $\log_4(0)$ que es indefinido.
+
+</Ejemplo>
+
+<Ejemplo titulo={"Dominio con argumento cuadrático"} dado={"g(x) = \\log_2(x^2 - 9)"} hallar={"\\text{Dom}(g)"} resultado={"\\text{Dom}(g) = (-\\infty,\\,-3) \\cup (3,\\,+\\infty)"}>
+
+1. Condición: $x^2 - 9 > 0 \Rightarrow x^2 > 9 \Rightarrow |x| > 3$.
+2. Esto equivale a $x < -3$ o $x > 3$.
+3. Se excluyen los valores $-3 \le x \le 3$.
+
+**Nota:** Factorizando: $(x-3)(x+3) > 0$. Analizar el signo en cada intervalo.
+
+</Ejemplo>
+
+<Ejemplo titulo={"Dominio con argumento de raíz cuadrada"} dado={"h(x) = \\log_5(\\sqrt{4 - x})"} hallar={"\\text{Dom}(h)"} resultado={"\\text{Dom}(h) = (-\\infty,\\,4)"}>
+
+1. Primero la raíz: $4 - x \ge 0 \Rightarrow x \le 4$.
+2. Luego el logaritmo: $\sqrt{4-x} > 0 \Rightarrow 4 - x > 0 \Rightarrow x < 4$.
+3. Combinando ambas condiciones: $x < 4$.
+
+**Nota:** El punto $x = 4$ se excluye porque hace $\sqrt{0} = 0$, y $\log_5(0)$ es indefinido.
+
+</Ejemplo>
+
+<Ejemplo titulo={"Dominio con argumento racional"} dado={"r(x) = \\ln\\!\\left(\\dfrac{x+2}{x-1}\\right)"} hallar={"\\text{Dom}(r)"} resultado={"\\text{Dom}(r) = (-\\infty,\\,-2) \\cup (1,\\,+\\infty)"}>
+
+1. Condición: $\dfrac{x+2}{x-1} > 0$.
+2. Numerador positivo $x + 2 > 0 \Rightarrow x > -2$; denominador positivo $x - 1 > 0 \Rightarrow x > 1$.
+3. Ambos positivos: $x > 1$. O ambos negativos: $x < -2$ y $x < 1$ → $x < -2$.
+4. Además $x \neq 1$ (denominador cero).
+
+**Nota:** Analiza el signo del cociente dividiendo en los intervalos creados por $x = -2$ y $x = 1$.
+
+</Ejemplo>
+
+### C. Ecuaciones logarítmicas directas
+
+*Nivel básico.* Se pasa de la forma logarítmica a la exponencial para despejar $x$.
+
+<Ejemplo titulo={"Ecuación logarítmica básica directa"} dado={"\\log_2(x) = 5"} resultado={"x = 32"}>
+
+1. Convertimos a forma exponencial: $2^5 = x$.
+2. Calculamos: $2^5 = 32$.
+3. Verificamos: $\log_2(32) = 5$ ✓ (argumento $32 > 0$ ✓).
+
+</Ejemplo>
+
+<Ejemplo titulo={"Ecuación con logaritmo de base 10"} dado={"\\log(x) = -3"} resultado={"x = 0.001"}>
+
+1. Forma exponencial: $10^{-3} = x$.
+2. $x = 10^{-3} = \dfrac{1}{1000} = 0.001$.
+3. Verificamos: $\log(0.001) = -3$ ✓.
+
+</Ejemplo>
+
+<Ejemplo titulo={"Ecuación con logaritmo natural"} dado={"\\ln(x) = 4"} resultado={"x = e^4 \\approx 54.598"}>
+
+1. Forma exponencial: $e^4 = x$.
+2. $x = e^4 \approx 54.598$.
+3. Verificamos: $\ln(e^4) = 4$ ✓.
+
+</Ejemplo>
+
+<Ejemplo titulo={"Ecuación con argumento lineal"} dado={"\\log_3(2x + 1) = 4"} resultado={"x = 40"}>
+
+1. Forma exponencial: $3^4 = 2x + 1$.
+2. $81 = 2x + 1 \Rightarrow 2x = 80 \Rightarrow x = 40$.
+3. Verificamos: argumento $2(40)+1 = 81 > 0$ ✓, $\log_3(81) = 4$ ✓.
+
+</Ejemplo>
+
+### D. Ecuaciones con propiedades
+
+*Nivel intermedio.* Se condensan los logaritmos con las propiedades antes de resolver. No olvides verificar.
+
+<Ejemplo titulo={"Suma de logaritmos → igualar al número"} dado={"\\log(x) + \\log(x-3) = 1"} resultado={"x = 5"}>
+
+1. Propied. del producto: $\log[x(x-3)] = 1$.
+2. Forma exp.: $x(x-3) = 10^1 = 10 \Rightarrow x^2 - 3x - 10 = 0$.
+3. Factorizamos: $(x-5)(x+2) = 0 \Rightarrow x = 5$ o $x = -2$.
+4. Verificamos: $x = 5$ → argumentos $5 > 0$ y $2 > 0$ ✓.
+5. $x = -2$ → argumento $x = -2 < 0$ ✗ (solución extraña).
+
+**Atención:** La solución $x = -2$ es extraña (hace negativo el argumento). Siempre hay que verificar.
+
+</Ejemplo>
+
+<Ejemplo titulo={"Suma de logaritmos de base 2"} dado={"\\log_2(x) + \\log_2(x + 2) = 3"} resultado={"x = 2"}>
+
+1. Producto: $\log_2[x(x+2)] = 3$.
+2. Forma exp.: $x(x+2) = 2^3 = 8 \Rightarrow x^2+2x-8 = 0$.
+3. Factorizamos: $(x+4)(x-2) = 0 \Rightarrow x = -4$ o $x = 2$.
+4. $x = -4$ hace ambos argumentos negativos ✗.
+5. $x = 2$: argumentos $2 > 0$ y $4 > 0$ ✓.
+
+</Ejemplo>
+
+<Ejemplo titulo={"Resta de logaritmos → cociente"} dado={"\\log_5(x + 5) - \\log_5(x - 1) = 2"} resultado={"x = \\dfrac{5}{4}"}>
+
+1. Cociente: $\log_5\!\left(\dfrac{x+5}{x-1}\right) = 2$.
+2. Forma exp.: $\dfrac{x+5}{x-1} = 5^2 = 25$.
+3. $x + 5 = 25(x-1) = 25x - 25 \Rightarrow 30 = 24x \Rightarrow x = \dfrac{30}{24} = \dfrac{5}{4}$.
+4. Verificamos: $x-1 = \tfrac{1}{4} > 0$ ✓, $x+5 = \tfrac{25}{4} > 0$ ✓.
+
+</Ejemplo>
+
+<Ejemplo titulo={"Ecuación con coeficiente de logaritmo"} dado={"2\\log_5(x) = \\log_5(4) + \\log_5(9)"} resultado={"x = 6"}>
+
+1. Derecha: $\log_5(4) + \log_5(9) = \log_5(36)$.
+2. Izquierda: $2\log_5(x) = \log_5(x^2)$.
+3. Igualamos: $\log_5(x^2) = \log_5(36) \Rightarrow x^2 = 36 \Rightarrow x = \pm 6$.
+4. $x = -6$: argumento negativo ✗. $x = 6$: argumento $36 > 0$ ✓.
+
+</Ejemplo>
+
+### E. Ecuaciones avanzadas
+
+*Nivel desafiante.* Sistemas, ecuaciones cuadráticas en términos de logaritmos y casos con radicales.
+
+<Ejemplo titulo={"Ecuación logarítmica con solución irracional"} dado={"\\log_2(x + 1) + \\log_2(x - 1) = 4"} resultado={"x = \\sqrt{17}"}>
+
+1. Producto: $\log_2[(x+1)(x-1)] = 4 \Rightarrow \log_2(x^2 - 1) = 4$.
+2. Forma exp.: $x^2 - 1 = 2^4 = 16 \Rightarrow x^2 = 17 \Rightarrow x = \pm\sqrt{17}$.
+3. $x = -\sqrt{17} \approx -4.12$: argumento $x - 1 < 0$ ✗.
+4. $x = \sqrt{17} \approx 4.12$: argumentos $\sqrt{17}+1 > 0$ y $\sqrt{17}-1 > 0$ ✓.
+
+</Ejemplo>
+
+<Ejemplo titulo={"Ecuación cuadrática en forma logarítmica"} dado={"[\\log(x)]^2 - \\log(x) - 2 = 0"} resultado={"x = 100 \\text{ o } x = 0.1"}>
+
+1. Sustitución: sea $u = \log(x)$.
+2. La ecuación queda: $u^2 - u - 2 = 0$.
+3. Factorizamos: $(u - 2)(u + 1) = 0 \Rightarrow u = 2$ o $u = -1$.
+4. Regresamos: $\log(x) = 2 \Rightarrow x = 100$ y $\log(x) = -1 \Rightarrow x = 0.1$.
+5. Ambas soluciones tienen argumento positivo ✓.
+
+**Nota:** Este tipo de sustitución es clave. Si la ecuación tiene $[\log(x)]^2$, siempre se lineariza con $u = \log(x)$.
+
+</Ejemplo>
+
+<Ejemplo titulo={"Sistema con logaritmos"} dado={"\\log_2(x) + \\log_2(y) = 4 \\text{ y } \\log_2(x) - \\log_2(y) = 2"} resultado={"x = 8,\\quad y = 2"}>
+
+1. Sumamos las dos ecuaciones: $2\log_2(x) = 6 \Rightarrow \log_2(x) = 3 \Rightarrow x = 8$.
+2. Restamos: $2\log_2(y) = 2 \Rightarrow \log_2(y) = 1 \Rightarrow y = 2$.
+3. Verificamos: $\log_2(8) + \log_2(2) = 3 + 1 = 4$ ✓ y $3 - 1 = 2$ ✓.
+
+</Ejemplo>
+
+## Clase en video
+
+<Video youtube="ME9SJ-_HDHA" titulo="Funciones y ecuaciones logarítmicas" />
+
+## Práctica final
+
+Cinco preguntas sobre dominio y ecuaciones logarítmicas, con su explicación.
+
+<PracticeQuiz id="mb-log-03-practica">
+  <Pregunta enunciado={"¿Cuál es el dominio de la función $f(x) = \\log_2(x^2 - 4)$?"} formula={"f(x) = \\log_2(x^2 - 4)"} opciones={["x > 2", "x < -2 \\text{ o } x > 2", "x \\neq \\pm 2", "-2 < x < 2"]} correcta={1}>
+    El argumento de un logaritmo debe ser estrictamente positivo: $x^2 - 4 > 0 \Rightarrow x^2 > 4 \Rightarrow |x| > 2$. Esto significa $x < -2$ o $x > 2$. El valor $-2 < x < 2$ hace el argumento negativo o nulo, por lo que no pertenece al dominio.
+  </Pregunta>
+  <Pregunta enunciado={"Al resolver $\\log_3(x+4) + \\log_3(x-4) = 2$, obtenemos una ecuación cuadrática. ¿Cuál es la solución válida?"} formula={"\\log_3(x+4) + \\log_3(x-4) = 2"} opciones={["x = 5", "x = -5", "x = \\pm 5", "x = 3"]} correcta={0}>
+    Aplicamos la propiedad del producto: $\log_3[(x+4)(x-4)] = 2 \Rightarrow \log_3(x^2-16) = 2 \Rightarrow x^2 - 16 = 3^2 = 9 \Rightarrow x^2 = 25 \Rightarrow x = \pm 5$. Verificamos: $x = 5$ → ambos argumentos son positivos ✓. $x = -5$ → argumento $(x-4) = -9 < 0$ ✗ (solución extraña). Solo $x = 5$.
+  </Pregunta>
+  <Pregunta enunciado={"Resuelve la siguiente ecuación utilizando la propiedad de la igualdad logarítmica (si $\\log_b(A) = \\log_b(B)$ entonces $A = B$):"} formula={"\\log_3(x^2) = \\log_3(9x - 18)"} opciones={["x = 3 \\text{ o } x = 6", "x = 6 \\text{ solo}", "x = 3 \\text{ solo}", "x = 9"]} correcta={0}>
+    Igualamos argumentos: $x^2 = 9x - 18 \Rightarrow x^2 - 9x + 18 = 0 \Rightarrow (x-3)(x-6) = 0 \Rightarrow x = 3$ o $x = 6$. Verificamos $x=3$: $\log_3(9) = \log_3(9)$ ✓. Verificamos $x=6$: $\log_3(36) = \log_3(36)$ ✓. Ambas son válidas.
+  </Pregunta>
+  <Pregunta enunciado={"Resuelve la ecuación con resta de logaritmos y determina la solución exacta:"} formula={"\\log(x+1) - \\log(x-1) = \\log(5)"} opciones={["x = \\frac{3}{2}", "x = 2", "x = \\frac{5}{4}", "x = \\frac{4}{3}"]} correcta={0}>
+    Condensamos el lado izquierdo: $\log\!\left(\frac{x+1}{x-1}\right) = \log(5)$. Como las bases son iguales: $\frac{x+1}{x-1} = 5 \Rightarrow x+1 = 5(x-1) = 5x - 5 \Rightarrow 6 = 4x \Rightarrow x = \frac{3}{2}$. Verificamos: $x > 1$ ✓, argumentos positivos ✓.
+  </Pregunta>
+  <Pregunta enunciado={"Si $\\log_b(2) \\approx 0.301$ y $\\log_b(3) \\approx 0.477$, calcula el valor aproximado de:"} formula={"\\log_b(72)"} opciones={["1.857", "1.204", "2.103", "0.778"]} correcta={0}>
+    Descomponemos $72 = 8 \cdot 9 = 2^3 \cdot 3^2$. Aplicamos propiedades: $\log_b(72) = \log_b(2^3 \cdot 3^2) = 3\log_b(2) + 2\log_b(3) \approx 3(0.301) + 2(0.477) = 0.903 + 0.954 = 1.857$.
+  </Pregunta>
+</PracticeQuiz>
+
+## Taller
+
+<Taller href={taller} titulo="Taller 3: funciones y ecuaciones logarítmicas" archivo="taller_funciones_ecuaciones_01_logaritmos.pdf" />

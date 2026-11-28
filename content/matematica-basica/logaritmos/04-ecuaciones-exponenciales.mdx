@@ -1,0 +1,350 @@
+---
+id: mb-log-04
+titulo: "Fase 4: ecuaciones exponenciales"
+curso: matematica-basica
+tipo: guia
+unidad: Logaritmos
+orden: 4
+---
+
+import taller from './talleres/taller_ecuaciones_02_logaritmos.pdf?url'
+
+# Fase 4: ecuaciones exponenciales
+
+Usa el logaritmo como herramienta para resolver ecuaciones exponenciales, desde el reconocimiento de potencias hasta las cuadráticas exponenciales y los problemas aplicados.
+
+## El problema central
+
+Cuando la incógnita está en el exponente no se puede despejar con álgebra básica:
+
+$$
+2^{x} = 10 \quad \Rightarrow \quad x = \ ?
+$$
+
+El logaritmo resuelve el problema:
+
+$$
+x = \log_2(10) = \dfrac{\log(10)}{\log(2)} \approx 3.322
+$$
+
+## Principio fundamental
+
+El logaritmo y la función exponencial son inversas. Si se aplica el mismo logaritmo a los dos lados de una igualdad, la igualdad se mantiene:
+
+$$
+\text{si } A = B \text{, entonces } \log(A) = \log(B)
+$$
+
+La propiedad de la potencia hace el resto, porque el exponente baja a multiplicar y ya se puede despejar:
+
+$$
+\log(b^{x}) = x \cdot \log(b)
+$$
+
+## Algoritmo de cinco pasos
+
+1. **Aislar la expresión exponencial.** Por ejemplo, $3 \cdot 2^x = 24 \Rightarrow 2^x = 8$.
+2. **Buscar una potencia exacta.** Si el resultado es potencia de la base, se igualan exponentes: $2^x = 8 = 2^3 \Rightarrow x = 3$. Si no, se sigue al paso 3.
+3. **Aplicar logaritmo a ambos lados.** Base 10, o $\ln$ si la base es $e$: $\log(2^x) = \log(10)$.
+4. **Bajar el exponente.** Por la propiedad de la potencia: $x \cdot \log(2) = \log(10)$.
+5. **Despejar y calcular.** $x = \dfrac{\log(10)}{\log(2)} \approx 3.3219$.
+
+## Tipos de ecuaciones exponenciales
+
+| Tipo | Forma | Ejemplo |
+| --- | --- | --- |
+| Reconocimiento directo | $b^x = b^n \Rightarrow x = n$ | $2^x = 32 \Rightarrow x = 5$ |
+| Logaritmo básico | $b^x = c \Rightarrow x = \log_b(c)$ | $2^x = 10 \Rightarrow x \approx 3.32$ |
+| Exponente algebraico | $b^{f(x)} = c$ | $2^{x+3} = 32 \Rightarrow x = 2$ |
+| Bases distintas | $b^x = d^{g(x)}$ | $2^x = 5^{x-1}$ |
+| Cuadrática exponencial | $(b^x)^2 + k \cdot b^x + c = 0$ | $4^x - 5 \cdot 2^x + 4 = 0$ |
+| Aplicaciones | $P_0 \cdot b^{kt} = P$ | $e^{0.05t} = 2 \Rightarrow t \approx 13.86$ |
+
+## Resolutor paso a paso
+
+Escribe tu propia ecuación $b^x = c$. El resolutor sigue el mismo algoritmo de esta guía: primero revisa si hay solución, luego busca una potencia exacta y, si no la encuentra, usa logaritmos y verifica el resultado.
+
+<ExponentialSolver />
+
+## Calentamiento rápido
+
+<QuickCheck id="mb-log-04-c1" pregunta="Resuelve por reconocimiento:" formula={"2^x = 64"} opciones={["5", "6", "7"]} correcta={1} pista="Revisa las potencias de 2: 32, 64, 128.">
+  $2^6 = 64$, por tanto $x = 6$.
+</QuickCheck>
+
+<QuickCheck id="mb-log-04-c2" texto pregunta="¿Cuál es el primer paso para resolver?" formula={"5^x = 100"} opciones={["Aplicar logaritmo a ambos lados", "Dividir ambos lados entre 5", "Elevar al cuadrado"]} correcta={0} pista="La x está en el exponente: dividir entre 5 no la despeja.">
+  Aplicar logaritmo baja el exponente como multiplicador y permite despejar $x$.
+</QuickCheck>
+
+<QuickCheck id="mb-log-04-c3" pregunta="¿Cuál es el resultado correcto?" formula={"3^{2x} = 81"} opciones={["x = 2", "x = 4", "x = 2.5"]} correcta={0} pista="Escribe 81 como potencia de 3 y cuida el coeficiente 2 del exponente.">
+  Como $81 = 3^4$, igualamos exponentes: $2x = 4 \Rightarrow x = 2$.
+</QuickCheck>
+
+## Ejemplos resueltos
+
+Intenta cada ejercicio antes de abrir la solución.
+
+### A. Reconocimiento directo, sin calculadora
+
+*Nivel inicial.* Si el resultado es una potencia exacta de la base no hace falta logaritmo: se identifica el exponente.
+
+<Ejemplo titulo={"Solución entera por reconocimiento"} dado={"2^x = 32"} resultado={"x = 5"}>
+
+1. Preguntamos: ¿a qué potencia elevo 2 para obtener 32?
+2. Revisamos potencias de 2: $2^1=2,\ 2^2=4,\ 2^3=8,\ 2^4=16,\ 2^5=32$.
+3. Encontramos que $2^5 = 32$, por lo tanto $x = 5$.
+4. Verificamos: $2^5 = 32$ ✓.
+
+**Nota:** Si la solución es un entero "redondo", siempre conviene intentar el reconocimiento antes de aplicar logaritmos.
+
+</Ejemplo>
+
+<Ejemplo titulo={"Base fraccionaria — exponente negativo"} dado={"\\left(\\tfrac{1}{2}\\right)^x = 8"} resultado={"x = -3"}>
+
+1. Reescribimos la base: $\left(\tfrac{1}{2}\right)^x = 2^{-x}$.
+2. Reescribimos el lado derecho: $8 = 2^3$.
+3. Igualamos: $2^{-x} = 2^3 \Rightarrow -x = 3 \Rightarrow x = -3$.
+4. Verificamos: $\left(\tfrac{1}{2}\right)^{-3} = 2^3 = 8$ ✓.
+
+**Nota:** Cuando la base es una fracción del tipo 1/b, conviene escribirla como b⁻¹ para unificar la base.
+
+</Ejemplo>
+
+<Ejemplo titulo={"Resultado igual a 1 — propiedad especial"} dado={"5^x = 1"} resultado={"x = 0"}>
+
+1. Recordamos la propiedad: cualquier número elevado a 0 es igual a 1.
+2. $5^0 = 1$, entonces $x = 0$.
+3. Esta propiedad es válida para cualquier base $b > 0$, $b \neq 1$: $b^0 = 1$.
+
+</Ejemplo>
+
+<Ejemplo titulo={"Bases con potencias cruzadas"} dado={"4^x = 2^{x+3}"} resultado={"x = 3"}>
+
+1. Reescribimos $4 = 2^2$: $4^x = (2^2)^x = 2^{2x}$.
+2. Ahora ambos lados tienen base 2: $2^{2x} = 2^{x+3}$.
+3. Igualamos exponentes: $2x = x + 3 \Rightarrow x = 3$.
+4. Verificamos: $4^3 = 64$ y $2^{3+3} = 2^6 = 64$ ✓.
+
+**Nota:** Clave: convertir todas las bases a la misma base mínima antes de igualar exponentes.
+
+</Ejemplo>
+
+### B. El logaritmo como herramienta
+
+*Nivel básico.* El caso más frecuente: $b^x = c$ con $c$ que no es potencia exacta de $b$. Se aplica logaritmo y la propiedad de la potencia.
+
+<Ejemplo titulo={"El caso clásico — 2ˣ = 10"} dado={"2^x = 10"} resultado={"x = \\dfrac{\\log(10)}{\\log(2)} = \\dfrac{1}{\\log 2} \\approx 3.3219"}>
+
+1. No existe entero $x$ tal que $2^x = 10$ (entre $2^3=8$ y $2^4=16$).
+2. Aplicamos $\log$ a ambos lados: $\log(2^x) = \log(10)$.
+3. Propiedad de la potencia: $x \cdot \log(2) = \log(10) = 1$.
+4. Despejamos: $x = \dfrac{1}{\log(2)} = \dfrac{1}{0.3010} \approx 3.3219$.
+5. Verificamos: $2^{3.3219} \approx 10$ ✓.
+
+**Nota:** Este es el ejemplo más representativo del tema. El logaritmo nos permite salir del "mundo del exponente" y resolver para x en el dominio real.
+
+</Ejemplo>
+
+<Ejemplo titulo={"Base 3 — resultado no entero"} dado={"3^x = 20"} resultado={"x = \\dfrac{\\log 20}{\\log 3} \\approx 2.7268"}>
+
+1. Aplicamos log: $\log(3^x) = \log(20)$.
+2. Bajamos el exponente: $x \cdot \log(3) = \log(20)$.
+3. $x = \dfrac{\log(20)}{\log(3)} = \dfrac{1.30103}{0.47712} \approx 2.7268$.
+4. Verificamos: $3^{2.7268} \approx 20$ ✓.
+
+</Ejemplo>
+
+<Ejemplo titulo={"Usando logaritmo natural (ln)"} dado={"e^x = 7"} resultado={"x = \\ln(7) \\approx 1.9459"}>
+
+1. Aplicamos $\ln$ a ambos lados (es el logaritmo natural, base $e$).
+2. $\ln(e^x) = \ln(7)$.
+3. Por definición: $\ln(e^x) = x$. Entonces $x = \ln(7)$.
+4. $x \approx 1.9459$.
+5. Verificamos: $e^{1.9459} \approx 7$ ✓.
+
+**Nota:** Cuando la base es e, conviene usar el logaritmo natural ln en lugar de log₁₀, ya que ln(eˣ) = x directamente.
+
+</Ejemplo>
+
+<Ejemplo titulo={"Resultado menor que 1 — exponente negativo"} dado={"5^x = 0.04"} resultado={"x = -2"}>
+
+1. Observamos que $0.04 < 1$ con base $5 > 1$, entonces $x$ debe ser negativo.
+2. Aplicamos log: $x \cdot \log(5) = \log(0.04)$.
+3. $\log(0.04) = \log(4/100) = \log(4) - 2 \approx 0.60206 - 2 = -1.39794$.
+4. $x = \dfrac{-1.39794}{0.69897} \approx -2$.
+5. Verificamos: $5^{-2} = \tfrac{1}{25} = 0.04$ ✓ (solución exacta).
+
+</Ejemplo>
+
+### C. Exponente con expresión algebraica
+
+*Nivel intermedio.* El exponente es una expresión como $x + 3$ o $2x - 1$: el procedimiento es el mismo con un paso algebraico al final.
+
+<Ejemplo titulo={"Exponente como binomio — base reconocible"} dado={"2^{x+3} = 32"} resultado={"x = 2"}>
+
+1. Reconocemos $32 = 2^5$.
+2. Igualamos: $2^{x+3} = 2^5 \Rightarrow x + 3 = 5$.
+3. Despejamos: $x = 2$.
+4. Verificamos: $2^{2+3} = 2^5 = 32$ ✓.
+
+</Ejemplo>
+
+<Ejemplo titulo={"Exponente como expresión — requiere logaritmo"} dado={"5^{x+1} = 200"} resultado={"x \\approx 2.2920"}>
+
+1. $200$ no es potencia exacta de 5 ($5^3=125,\ 5^4=625$).
+2. Aplicamos log: $(x+1)\log(5) = \log(200)$.
+3. $x + 1 = \dfrac{\log(200)}{\log(5)} = \dfrac{2.30103}{0.69897} \approx 3.2920$.
+4. $x = 3.2920 - 1 = 2.2920$.
+5. Verificamos: $5^{3.2920} \approx 200$ ✓.
+
+</Ejemplo>
+
+<Ejemplo titulo={"Coeficiente en el exponente"} dado={"2^{3x} = 10"} resultado={"x = \\dfrac{1}{3\\log 2} \\approx 1.1073"}>
+
+1. Aplicamos log: $3x \cdot \log(2) = \log(10) = 1$.
+2. $3x = \dfrac{1}{\log(2)} = \dfrac{1}{0.3010} \approx 3.3219$.
+3. $x = \dfrac{3.3219}{3} \approx 1.1073$.
+4. Verificamos: $2^{3(1.1073)} = 2^{3.3219} \approx 10$ ✓.
+
+</Ejemplo>
+
+<Ejemplo titulo={"Exponente en ambos miembros — misma base"} dado={"3^{2x-1} = 81"} resultado={"x = 2.5"}>
+
+1. Reconocemos $81 = 3^4$.
+2. Igualamos exponentes: $2x - 1 = 4$.
+3. $2x = 5 \Rightarrow x = 2.5$.
+4. Verificamos: $3^{2(2.5)-1} = 3^4 = 81$ ✓.
+
+**Nota:** La estrategia de escribir ambos lados con la misma base es siempre la preferida cuando es posible, ya que evita decimales.
+
+</Ejemplo>
+
+### D. Bases distintas en ambos lados
+
+*Nivel avanzado.* En $b^x = d^{f(x)}$ no se pueden igualar bases: se aplica logaritmo y se agrupan los términos con $x$.
+
+<Ejemplo titulo={"Exponenciales con bases distintas en ambos lados"} dado={"2^x = 5^{x-1}"} resultado={"x = \\dfrac{\\log 5}{\\log 5 - \\log 2} \\approx 1.756"}>
+
+1. Aplicamos log a ambos lados: $x\log(2) = (x-1)\log(5)$.
+2. Expandimos: $x\log(2) = x\log(5) - \log(5)$.
+3. Agrupamos términos con $x$: $x\log(2) - x\log(5) = -\log(5)$.
+4. $x[\log(2) - \log(5)] = -\log(5)$.
+5. $x = \dfrac{-\log(5)}{\log(2) - \log(5)} = \dfrac{\log(5)}{\log(5) - \log(2)} = \dfrac{\log 5}{\log(5/2)} \approx \dfrac{0.699}{0.398} \approx 1.756$.
+
+**Nota:** Cuando las bases son distintas en ambos lados, la clave es agrupar todos los términos con x en un lado.
+
+</Ejemplo>
+
+<Ejemplo titulo={"Bases primas distintas — ecuación general"} dado={"3^{x+2} = 7^x"} resultado={"x = \\dfrac{2\\log 3}{\\log 7 - \\log 3} \\approx 2.595"}>
+
+1. Aplicamos log: $(x+2)\log(3) = x\log(7)$.
+2. Expandimos: $x\log(3) + 2\log(3) = x\log(7)$.
+3. Agrupamos: $2\log(3) = x\log(7) - x\log(3) = x[\log(7)-\log(3)]$.
+4. $x = \dfrac{2\log(3)}{\log(7) - \log(3)} = \dfrac{2\log 3}{\log(7/3)} \approx \dfrac{2(0.4771)}{0.3679} \approx 2.595$.
+
+</Ejemplo>
+
+### E. Ecuaciones cuadráticas exponenciales
+
+*Nivel desafiante.* Con $u = b^x$ la ecuación se vuelve una cuadrática. Solo sirven los valores $u > 0$.
+
+<Ejemplo titulo={"Ecuación cuadrática — sustitución u = 2ˣ"} dado={"4^x - 5 \\cdot 2^x + 4 = 0"} resultado={"x = 0 \\text{ o } x = 2"}>
+
+1. Observamos que $4^x = (2^2)^x = (2^x)^2$. Definimos $u = 2^x$.
+2. La ecuación queda: $u^2 - 5u + 4 = 0$.
+3. Factorizamos: $(u - 1)(u - 4) = 0 \Rightarrow u = 1$ o $u = 4$.
+4. Regresamos a $x$: $2^x = 1 \Rightarrow x = 0$ y $2^x = 4 = 2^2 \Rightarrow x = 2$.
+5. Verificamos: $4^0 - 5(1) + 4 = 0$ ✓ y $4^2 - 5(4) + 4 = 0$ ✓.
+
+**Nota:** La sustitución u = base^x transforma la ecuación en una cuadrática clásica. Solo son válidas las soluciones con u \> 0.
+
+</Ejemplo>
+
+<Ejemplo titulo={"Sustitución u = 3ˣ"} dado={"9^x - 12 \\cdot 3^x + 27 = 0"} resultado={"x = 1 \\text{ o } x = 2"}>
+
+1. Observamos que $9^x = (3^2)^x = (3^x)^2$. Sea $u = 3^x$.
+2. Ecuación: $u^2 - 12u + 27 = 0$.
+3. Factorizamos: $(u - 3)(u - 9) = 0 \Rightarrow u = 3$ o $u = 9$.
+4. Regresamos: $3^x = 3 \Rightarrow x = 1$ y $3^x = 9 = 3^2 \Rightarrow x = 2$.
+5. Verificamos: $9^1 - 12(3) + 27 = 9 - 36 + 27 = 0$ ✓ y $9^2 - 12(9) + 27 = 81 - 108 + 27 = 0$ ✓.
+
+</Ejemplo>
+
+<Ejemplo titulo={"Cuadrática con coeficiente en el término cuadrático"} dado={"2 \\cdot 4^x - 9 \\cdot 2^x + 4 = 0"} resultado={"x = 2 \\text{ o } x = -1"}>
+
+1. Recordamos $4^x = (2^x)^2$. Sea $u = 2^x$.
+2. Ecuación: $2u^2 - 9u + 4 = 0$.
+3. Fórmula cuadrática: $u = \dfrac{9 \pm \sqrt{81-32}}{4} = \dfrac{9 \pm 7}{4}$.
+4. $u = 4$ o $u = \tfrac{1}{2}$.
+5. Regresamos: $2^x = 4 = 2^2 \Rightarrow x = 2$ y $2^x = \tfrac{1}{2} = 2^{-1} \Rightarrow x = -1$.
+
+**Nota:** Cuando la cuadrática no factoriza fácilmente, usamos la fórmula general. Ambas soluciones dan u \> 0, por lo que son válidas.
+
+</Ejemplo>
+
+### F. Aplicaciones
+
+*Nivel contextual.* Crecimiento de poblaciones, interés compuesto y desintegración radiactiva.
+
+<Ejemplo titulo={"Crecimiento poblacional — ¿cuándo se duplica?"} dado={"P(t) = P_0 \\cdot e^{0.05t},\\ P = 2P_0"} resultado={"t = \\dfrac{\\ln 2}{0.05} \\approx 13.86 \\text{ años}"}>
+
+1. Queremos encontrar $t$ tal que $P_0 e^{0.05t} = 2P_0$.
+2. Simplificamos: $e^{0.05t} = 2$.
+3. Aplicamos $\ln$: $0.05t = \ln(2) \approx 0.6931$.
+4. $t = \dfrac{0.6931}{0.05} \approx 13.86$ años.
+5. Con un 5% de tasa de crecimiento continua, la población se duplica en ≈ 13.86 años.
+
+**Nota:** Regla del 70: el tiempo de duplicación ≈ 70/tasa(%). Para 5%: 70/5 = 14 años (aproximación rápida).
+
+</Ejemplo>
+
+<Ejemplo titulo={"Interés compuesto — tiempo para duplicar capital"} dado={"5000 \\cdot (1.08)^t = 10000"} resultado={"t \\approx 9.006 \\text{ años}"}>
+
+1. Simplificamos: $(1.08)^t = 2$.
+2. Aplicamos log: $t \cdot \log(1.08) = \log(2)$.
+3. $t = \dfrac{\log(2)}{\log(1.08)} = \dfrac{0.30103}{0.03342} \approx 9.006$ años.
+
+**Nota:** Regla del 72: tiempo ≈ 72/tasa(%). Para 8%: 72/8 = 9 años. ¡Coincide muy bien!
+
+</Ejemplo>
+
+<Ejemplo titulo={"Desintegración radiactiva — ¿cuándo queda el 25%?"} dado={"N(t) = N_0 \\cdot \\left(\\dfrac{1}{2}\\right)^{t/10}"} resultado={"t = 20 \\text{ años}"}>
+
+1. Queremos $N(t) = 0.25 N_0$, con período de semidesintegración $T_{1/2} = 10$ años.
+2. $N_0 \cdot \left(\tfrac{1}{2}\right)^{t/10} = 0.25 N_0 \Rightarrow \left(\tfrac{1}{2}\right)^{t/10} = \tfrac{1}{4}$.
+3. Reconocemos: $\left(\tfrac{1}{2}\right)^2 = \tfrac{1}{4}$, entonces $t/10 = 2 \Rightarrow t = 20$ años.
+4. Alternativa con log: $\dfrac{t}{10} \cdot \log(0.5) = \log(0.25) \Rightarrow t = \dfrac{10\log(0.25)}{\log(0.5)} = \dfrac{10(-0.602)}{-0.301} = 20$ ✓.
+
+**Nota:** El 25% equivale a dos períodos de semidesintegración: después de 10 años queda el 50%, y después de otros 10 años queda el 25%.
+
+</Ejemplo>
+
+## Clase en video
+
+<Video youtube="W1jkggYaVVc" titulo="Logaritmo para resolver ecuaciones exponenciales" />
+
+## Práctica final
+
+Cinco preguntas, desde el reconocimiento hasta un problema de interés compuesto.
+
+<PracticeQuiz id="mb-log-04-practica">
+  <Pregunta enunciado={"Resuelve directamente sin logaritmo (reconocimiento de potencias):"} formula={"2^x = 64"} opciones={["x = 5", "x = 6", "x = 8", "x = 7"]} correcta={1}>
+    Reconocemos que $2^6 = 64$ (ya que $2^1=2, 2^2=4, 2^3=8, 2^4=16, 2^5=32, 2^6=64$). Por lo tanto $x = 6$. No necesitamos logaritmo cuando la solución es un número entero reconocible.
+  </Pregunta>
+  <Pregunta enunciado={"Aplica logaritmo a ambos lados. ¿Cuál es el valor exacto de x?"} formula={"5^x = 100"} opciones={["x = \\dfrac{\\log 100}{\\log 5} = \\dfrac{2}{\\log 5}", "x = \\log_5(100) = \\log(100)\\cdot\\log(5)", "x = 5^{100}", "x = \\dfrac{\\log 5}{\\log 100}"]} correcta={0}>
+    Aplicamos log a ambos lados: $\log(5^x) = \log(100) \Rightarrow x\log(5) = \log(100) \Rightarrow x = \dfrac{\log(100)}{\log(5)} = \dfrac{2}{\log(5)} \approx \dfrac{2}{0.699} \approx 2.861$. La opción A es la correcta y equivale a $\log_5(100)$ por cambio de base.
+  </Pregunta>
+  <Pregunta enunciado={"Resuelve la ecuación con exponente como expresión algebraica:"} formula={"3^{2x-1} = 81"} opciones={["x = 2.5", "x = 2", "x = 3", "x = 1.5"]} correcta={0}>
+    Reconocemos $81 = 3^4$. Entonces $3^{2x-1} = 3^4 \Rightarrow 2x - 1 = 4 \Rightarrow 2x = 5 \Rightarrow x = 2.5$. Cuando las bases son iguales, igualamos los exponentes directamente.
+  </Pregunta>
+  <Pregunta enunciado={"Identifica la sustitución correcta para resolver la ecuación cuadrática exponencial:"} formula={"4^x - 5 \\cdot 2^x + 4 = 0"} opciones={["u = 2^x,\\quad u^2 - 5u + 4 = 0 \\Rightarrow x = 0 \\text{ o } x = 2", "u = 4^x,\\quad u - 5u + 4 = 0", "u = x^2,\\quad 4u - 5 + 4 = 0", "u = 2x,\\quad 4^u - 5 + 4 = 0"]} correcta={0}>
+    Clave: $4^x = (2^2)^x = (2^x)^2$. Sustituimos $u = 2^x$: la ecuación queda $u^2 - 5u + 4 = 0 \Rightarrow (u-1)(u-4) = 0 \Rightarrow u = 1$ o $u = 4$. Regresamos: $2^x = 1 \Rightarrow x = 0$ y $2^x = 4 \Rightarrow x = 2$.
+  </Pregunta>
+  <Pregunta enunciado={"Un capital de $5000$ USD se invierte con una tasa del $8\\%$ anual compuesto. ¿En cuántos años se duplica?"} formula={"5000 \\cdot (1.08)^t = 10000"} opciones={["t \\approx 9.01 \\text{ años}", "t \\approx 12.5 \\text{ años}", "t \\approx 6.5 \\text{ años}", "t = 8 \\text{ años exactos}"]} correcta={0}>
+    Simplificamos: $(1.08)^t = 2$. Aplicamos log: $t \cdot \log(1.08) = \log(2) \Rightarrow t = \dfrac{\log(2)}{\log(1.08)} = \dfrac{0.30103}{0.03342} \approx 9.006$ años. A mayor tasa de interés, menor el tiempo de duplicación.
+  </Pregunta>
+</PracticeQuiz>
+
+## Taller
+
+<Taller href={taller} titulo="Taller 4: logaritmo para ecuaciones exponenciales" archivo="taller_ecuaciones_02_logaritmos.pdf" />

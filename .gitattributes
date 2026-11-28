@@ -1,0 +1,6 @@
+# Finales de línea LF en el repositorio (evita que Windows marque archivos como modificados).
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.jpg binary
+*.webp binary

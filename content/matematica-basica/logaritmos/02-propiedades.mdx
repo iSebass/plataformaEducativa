@@ -1,0 +1,137 @@
+---
+id: mb-log-02
+titulo: "Fase 2: propiedades de los logaritmos"
+curso: matematica-basica
+tipo: guia
+unidad: Logaritmos
+orden: 2
+---
+
+import taller from './talleres/taller_propiedades_logaritmos.pdf?url'
+
+# Fase 2: propiedades de los logaritmos
+
+Aprende las reglas del producto, el cociente, la potencia y el cambio de base para expandir y condensar expresiones logarítmicas.
+
+## Las cuatro propiedades
+
+| Propiedad | Fórmula | En palabras |
+| --- | --- | --- |
+| Producto | $\log_b(M \cdot N) = \log_b(M) + \log_b(N)$ | Un producto dentro del logaritmo se separa en una suma |
+| Cociente | $\log_b\left(\frac{M}{N}\right) = \log_b(M) - \log_b(N)$ | Un cociente se separa en una resta |
+| Potencia | $\log_b(M^{k}) = k \cdot \log_b(M)$ | El exponente baja a multiplicar |
+| Cambio de base | $\log_b(a) = \dfrac{\log_c(a)}{\log_c(b)}$ | Cualquier logaritmo se calcula en otra base, por ejemplo base 10 |
+
+<Callout tipo="importante" titulo="Error frecuente">
+  No existe una propiedad para la suma dentro del logaritmo: $\log_b(M + N) \neq \log_b(M) + \log_b(N)$. Las propiedades exigen la misma base y argumentos positivos.
+</Callout>
+
+## Explorador de propiedades
+
+Elige una propiedad, mueve los controles y comprueba que los dos lados de la igualdad dan el mismo valor.
+
+<PropertiesExplorer />
+
+## Ejemplos resueltos
+
+Intenta cada ejercicio antes de abrir la solución.
+
+### Nivel inicial: expansión y suma
+
+<Ejemplo titulo="Separar un producto con un número" dado={"\\log_{2}(4x)"} resultado={"2 + \\log_{2}(x)"}>
+Aplicamos la propiedad del producto: $\log_2(4) + \log_2(x)$. Como $2^2 = 4$, el término numérico vale $2$.
+</Ejemplo>
+
+<Ejemplo titulo="Condensar una suma" dado={"\\log_{3}(5) + \\log_{3}(x)"} resultado={"\\log_{3}(5x)"}>
+Una suma de logaritmos de igual base se escribe como un solo logaritmo multiplicando los argumentos.
+</Ejemplo>
+
+<Ejemplo titulo="Bajar un exponente" dado={"\\log_{5}(y^{3})"} resultado={"3\\log_{5}(y)"}>
+Por la propiedad de la potencia, el exponente $3$ pasa al frente a multiplicar todo el logaritmo.
+</Ejemplo>
+
+### Nivel medio: expresiones combinadas
+
+<Ejemplo titulo="Cociente y potencia" dado={"\\log_{b}\\left(\\frac{x^{2}}{y}\\right)"} resultado={"2\\log_{b}(x) - \\log_{b}(y)"}>
+La fracción se separa como una resta y luego el exponente $2$ baja a multiplicar.
+</Ejemplo>
+
+<Ejemplo titulo="Condensar con coeficientes" dado={"2\\log(a) + 3\\log(b)"} resultado={"\\log(a^{2} b^{3})"}>
+Primero los coeficientes suben como exponentes: $\log(a^2) + \log(b^3)$. Luego la suma se condensa como un producto.
+</Ejemplo>
+
+<Ejemplo titulo="Cambio a una base común" dado={"\\log_{4}(8)"} resultado={"\\tfrac{3}{2} = 1.5"}>
+Como $4 = 2^2$ y $8 = 2^3$, pasamos a base $2$: $\log_4(8) = \dfrac{\log_2(8)}{\log_2(4)} = \dfrac{3}{2}$.
+</Ejemplo>
+
+### Nivel desafiante: raíces y fracciones
+
+<Ejemplo titulo="Una raíz como potencia" dado={"\\log_{b}(\\sqrt{x})"} resultado={"\\tfrac{1}{2}\\log_{b}(x)"}>
+La raíz cuadrada es una potencia fraccionaria: $\sqrt{x} = x^{1/2}$. Luego el factor $\tfrac{1}{2}$ baja a multiplicar.
+</Ejemplo>
+
+<Ejemplo titulo="Expansión completa" dado={"\\log_{b}\\left(\\frac{\\sqrt{x}\\, y^{3}}{z^{2}}\\right)"} resultado={"\\tfrac{1}{2}\\log_{b}(x) + 3\\log_{b}(y) - 2\\log_{b}(z)"}>
+Los factores del numerador se suman y el del denominador se resta. Después cada exponente baja a multiplicar.
+</Ejemplo>
+
+<Ejemplo titulo="Condensación con una resta" dado={"\\tfrac{1}{2}\\log_{2}(x) - 3\\log_{2}(y) + \\log_{2}(z)"} resultado={"\\log_{2}\\left(\\frac{z\\sqrt{x}}{y^{3}}\\right)"}>
+Los coeficientes suben como exponentes. El término que se resta, $3\log_2(y)$, pasa al denominador como $y^3$; los que se suman multiplican en el numerador.
+</Ejemplo>
+
+## Calentamiento rápido
+
+<QuickCheck id="mb-log-02-c1" pregunta="¿A qué expresión es equivalente?" formula={"\\log_{2}(8x)"} opciones={["3 + \\log_{2}(x)", "8 + \\log_{2}(x)", "3\\log_{2}(x)"]} correcta={0} pista="Un producto dentro del logaritmo se separa en una suma.">
+  Separamos como suma, $\log_2(8) + \log_2(x)$, y $\log_2(8) = 3$.
+</QuickCheck>
+
+<QuickCheck id="mb-log-02-c2" pregunta="Condensa la siguiente resta:" formula={"2\\log_{b}(x) - \\log_{b}(y)"} opciones={["\\log_{b}\\left(\\frac{x^{2}}{y}\\right)", "\\log_{b}(x^{2} - y)", "\\log_{b}\\left(\\frac{2x}{y}\\right)"]} correcta={0} pista="Sube primero el coeficiente 2 como exponente de x.">
+  El coeficiente sube como exponente, $\log_b(x^2)$, y la resta se condensa como una división.
+</QuickCheck>
+
+<QuickCheck id="mb-log-02-c3" pregunta="Calcula por cambio de base:" formula={"\\log_{9}(27)"} opciones={["1.5", "3", "2"]} correcta={0} pista="Escribe 9 y 27 como potencias de 3.">
+  Pasamos a base $3$: $\dfrac{\log_3(27)}{\log_3(9)} = \dfrac{3}{2} = 1.5$.
+</QuickCheck>
+
+## Clase en video
+
+<Video youtube="yM9qt6WKFnc" titulo="Propiedades de los logaritmos" />
+
+## Práctica final
+
+Cinco preguntas para resolver sin calculadora. Cada respuesta trae su explicación.
+
+<PracticeQuiz id="mb-log-02-practica">
+  <Pregunta enunciado={"Simplifica la expresión expandiendo completamente el siguiente logaritmo utilizando las propiedades correspondientes:"} formula={"\\log_{b}\\left(\\frac{x^3 y}{z^2}\\right)"} opciones={["3\\log_{b}(x) + \\log_{b}(y) - 2\\log_{b}(z)", "3\\log_{b}(x) \\cdot \\log_{b}(y) - 2\\log_{b}(z)", "\\frac{3\\log_{b}(x) + \\log_{b}(y)}{2\\log_{b}(z)}", "3\\log_{b}(x) - \\log_{b}(y) - 2\\log_{b}(z)"]} correcta={0}>
+    Primero aplicamos la propiedad del cociente para separar el numerador y el denominador como una resta: $\log_b(x^3 y) - \log_b(z^2)$. Luego, separamos el producto del numerador mediante una suma: $\log_b(x^3) + \log_b(y) - \log_b(z^2)$. Finalmente, aplicamos la propiedad de la potencia bajando los exponentes a multiplicar: $3\log_b(x) + \log_b(y) - 2\log_b(z)$.
+  </Pregunta>
+  <Pregunta enunciado={"Condensa la siguiente expresión algebraica en un único término logarítmico con coeficiente principal 1:"} formula={"2\\log_{5}(x) - \\frac{1}{2}\\log_{5}(y) + 3\\log_{5}(z)"} opciones={["\\log_{5}\\left(\\frac{x^2 z^3}{\\sqrt{y}}\\right)", "\\log_{5}\\left(\\frac{x^2 \\sqrt{y}}{z^3}\\right)", "\\log_{5}\\left(\\frac{2x z^3}{\\frac{1}{2}y}\\right)", "\\log_{5}\\left(x^2 - \\sqrt{y} + z^3\\right)"]} correcta={0}>
+    Subimos los coeficientes como exponentes por la propiedad de la potencia: $\log_5(x^2)$, $\log_5(y^{1/2}) = \log_5(\sqrt{y})$, y $\log_5(z^3)$.
+
+    Los logaritmos que se suman multiplican sus argumentos, y los que se restan pasan a dividir: $\log_5(x^2 \cdot z^3) - \log_5(\sqrt{y}) = \log_5\left(\frac{x^2 z^3}{\sqrt{y}}\right)$.
+  </Pregunta>
+  <Pregunta enunciado={"Calcula el valor numérico exacto de la siguiente suma utilizando propiedades de simplificación (sin calculadora):"} formula={"\\log_{6}(4) + \\log_{6}(9)"} opciones={["13", "2", "36", "6"]} correcta={1}>
+    Por la propiedad del producto, una suma de logaritmos con la misma base se condensa multiplicando los argumentos: $\log_6(4) + \log_6(9) = \log_6(4 \cdot 9) = \log_6(36)$.
+
+    Buscamos ahora un exponente $y$ tal que $6^y = 36$. Dado que $6^2 = 36$, el valor del logaritmo es $2$.
+  </Pregunta>
+  <Pregunta enunciado={"Encuentra el valor exacto de la expresión aplicando cambio de base conveniente y definición de exponentes enteros:"} formula={"\\log_{8}(32)"} opciones={["5/3", "3/5", "4", "2"]} correcta={0}>
+    Aplicamos la propiedad de cambio de base a una base común conveniente para ambos números. Tanto $8$ como $32$ son potencias de $2$. Así: $\log_8(32) = \frac{\log_2(32)}{\log_2(8)}$.
+
+    Evaluamos individualmente: $\log_2(32) = 5$ (ya que $2^5 = 32$) y $\log_2(8) = 3$ (ya que $2^3 = 8$).
+
+    Reemplazando obtenemos: $\frac{5}{3}$.
+  </Pregunta>
+  <Pregunta enunciado={"Si sabemos que de forma aproximada se cumple que $\\log_{b}(2) \\approx 0.301$ y $\\log_{b}(3) \\approx 0.477$, calcula el valor numérico de:"} formula={"\\log_{b}(18)"} opciones={["0.778", "0.954", "1.255", "1.431"]} correcta={2}>
+    Descomponemos el argumento $18$ en factores primos: $18 = 2 \cdot 9 = 2 \cdot 3^2$.
+
+    Aplicamos la propiedad del producto y de la potencia para expandir la expresión:
+
+    $\log_b(18) = \log_b(2 \cdot 3^2) = \log_b(2) + \log_b(3^2) = \log_b(2) + 2\log_b(3)$.
+
+    Reemplazamos con los valores aproximados: $0.301 + 2(0.477) = 0.301 + 0.954 = 1.255$.
+  </Pregunta>
+</PracticeQuiz>
+
+## Taller
+
+<Taller href={taller} titulo="Taller 2: propiedades de los logaritmos" archivo="taller_propiedades_logaritmos.pdf" />

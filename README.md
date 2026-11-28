@@ -1,97 +1,86 @@
-# 🎓 PortalEdu | Guía Interactiva de Logaritmos (Matemática Básica)
+# iSebas Portal EDU v2
 
-[![React](https://img.shields.io/badge/React-19.0-61DAFB?logo=react&logoColor=white&style=flat-square)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-8.0-646CFF?logo=vite&logoColor=white&style=flat-square)](https://vite.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4.0-38B2AC?logo=tailwindcss&logoColor=white&style=flat-square)](https://tailwindcss.com/)
-[![KaTeX](https://img.shields.io/badge/KaTeX-0.17-005A9C?logo=katex&logoColor=white&style=flat-square)](https://katex.org/)
-[![Framer Motion](https://img.shields.io/badge/Framer_Motion-12.0-F107A3?logo=framer&logoColor=white&style=flat-square)](https://framer.com/motion/)
+Plataforma para los cursos de Juan Sebastián Correa en Univalle Tuluá y UCEVA: guías interactivas, seguimiento de estudio y, en las próximas fases, quices, evaluaciones, laboratorios simulados, asistencia y planeador de clase.
 
-¡Bienvenido a **PortalEdu**! Esta es una plataforma educativa modular e interactiva diseñada especialmente para estudiantes de **Matemática Básica** en la **Universidad del Valle**. 
+Documento de arquitectura y hoja de ruta: https://claude.ai/artifact/6yfdoh1Hht5ejWqraJ6AmC
 
-El propósito de este módulo interactivo es transformar el aprendizaje de los logaritmos (Fase 1: Concepto, Definición y Restricciones) en una experiencia dinámica, visual y de fácil comprensión, ideal para estudiantes que se introducen al tema por primera vez.
+La versión 1 (sitio estático de logaritmos en GitHub Pages) queda en la etiqueta `v1-logaritmos` y, como referencia, en `legacy/v1/`.
 
----
+## Estructura
 
-## ✨ Características Principales
+```text
+apps/api/      Django 5.2 + DRF: usuarios, cursos, grupos, matrículas, recursos, seguimiento
+apps/web/      React + Vite + TypeScript + Tailwind; las guías MDX se cargan bajo demanda
+content/       Guías en MDX, una carpeta por curso (content/<curso>/...)
+legacy/v1/     Código del portal v1, solo como referencia
+docker-compose.yml
+```
 
-### 🌓 Modo Claro y Oscuro Premium
-Una interfaz visualmente impactante, diseñada para un contraste óptimo y alta legibilidad en cualquier iluminación. La preferencia del tema se almacena de forma persistente en tu navegador.
+## Arrancar en local
 
-### 📐 Visualizador de Definición en Tiempo Real
-Mueve los deslizadores de base y exponente y observa de inmediato la equivalencia formal y numérica:
-$$\log_{b}(x) = y \iff b^y = x$$
-Ayuda a crear un mapa mental claro entre la potenciación y los logaritmos.
+Requisito: Docker Desktop.
 
-### 💡 Ejemplos Resueltos Clasificados
-Un repertorio amplio de ejemplos organizados por categorías pedagógicas:
-* **Ejemplos Básicos**: Conceptos y multiplicaciones consecutivas directas.
-* **Argumentos Fraccionarios**: Leyes de exponentes con signo negativo (ej. $\log_5(1/25) = -2$).
-* **Casos Especiales**: El logaritmo de la base ($\log_b(b) = 1$) y el logaritmo de 1 ($\log_b(1) = 0$).
+```bash
+cp .env.example .env          # en Windows: copy .env.example .env
+docker compose up --build
+```
 
-### ⚡ Calentamiento Rápido e Interactivo
-Tres ejercicios autocorregibles en la misma página de teoría con retroalimentación explicativa inmediata tras cada respuesta, ideal para consolidar confianza antes de iniciar evaluaciones formales.
+| Qué | Dirección |
+| --- | --- |
+| Plataforma | http://localhost:5173 |
+| Administrador de Django | http://localhost:5173/api/admin/ |
+| Correos de prueba (Mailpit) | http://localhost:8025 |
 
-### ✍️ Autoevaluación Práctica (Quiz Vertical)
-Cinco ejercicios clave diseñados específicamente para resolver sin calculadora. Cada alternativa se presenta en formato vertical estructurado para optimizar la visualización de fórmulas matemáticas, e incluye una **explicación pedagógica paso a paso** al enviar la respuesta.
+Al primer arranque se crean las instituciones, los seis cursos, tu cuenta de administrador (`ADMIN_EMAIL` y `ADMIN_PASSWORD` del `.env`) y un estudiante de prueba inscrito en Matemática Básica 2027-1: `estudiante@demo.local` / `demo-portal-2027`.
 
-### 🎥 Clase en Video Integrada
-Mira la videoclase grabada sobre el concepto y la definición de logaritmos sin salir del portal.
+## Escribir una guía
 
-### 📥 Descarga de Taller en PDF
-Guía de ejercicios oficial descargable para practicar offline.
+1. Crea un archivo `.mdx` en `content/<curso>/...` con este encabezado:
 
----
-
-## 🛠️ Tecnologías Utilizadas
-
-* **React 19** - Librería para la interfaz de usuario.
-* **Vite 8** - Entorno de desarrollo rápido y empaquetador.
-* **Tailwind CSS v4** - Estilizado responsivo moderno y transiciones de tema suaves.
-* **KaTeX** - Renderizado matemático ultrarrápido y de calidad editorial para fórmulas.
-* **Framer Motion** - Transiciones fluidas entre pestañas y animaciones sutiles.
-* **Lucide Icons** - Conjunto de iconos didácticos y limpios.
-
----
-
-## 🚀 Instalación y Ejecución Local
-
-Para ejecutar el portal en tu entorno local, asegúrate de tener instalado [Node.js](https://nodejs.org/) y sigue estos pasos:
-
-1. **Clonar el repositorio**:
-   ```bash
-   git clone https://github.com/iSebass/plataformaEducativa.git
-   cd plataformaEducativa
+   ```markdown
+   ---
+   id: mb-log-02                 # único dentro del curso
+   titulo: "Fase 2: propiedades"
+   curso: matematica-basica      # identificador del curso
+   tipo: guia                    # guia | quiz | evaluacion | laboratorio
+   unidad: Logaritmos
+   orden: 2
+   publicar: 2027-02-17          # opcional; vacío = visible de inmediato
+   ---
    ```
 
-2. **Instalar las dependencias**:
+2. Escribe en Markdown. Las fórmulas van entre `$...$` (en línea) o `$$...$$` (en bloque). Un signo de pesos literal se escribe `\$`.
+3. Cada título `##` es una sección del seguimiento de estudio. No pongas fórmulas en los títulos `##`.
+4. Usa los componentes sin importarlos. Las guías de `content/matematica-basica/logaritmos/` sirven de ejemplo de todos.
+
+   | Componente | Para qué |
+   | --- | --- |
+   | `<Video youtube="…">` | Clase grabada de YouTube |
+   | `<Taller href={…}>` | Taller en PDF (importa el archivo con `?url`) |
+   | `<Callout tipo="nota\|importante">` | Recuadro de aviso |
+   | `<Ejemplo dado hallar resultado>` | Ejemplo resuelto plegable; los pasos van como hijos |
+   | `<QuickCheck>` | Calentamiento con reintentos (`texto` si las opciones no son fórmulas) |
+   | `<PracticeQuiz>` con `<Pregunta>` | Práctica autocalificada en el navegador |
+   | `<DefinitionExplorer>` | Visualizador de la definición de logaritmo |
+   | `<PropertiesExplorer>` | Explorador de propiedades de los logaritmos |
+   | `<LogGraphExplorer>` | Gráfica interactiva de la función logarítmica |
+   | `<ExponentialSolver>` | Resolutor paso a paso de b^x = c |
+   | `<LogCalculator>` | Calculadora de logaritmos paso a paso |
+5. Registra la guía en la base de datos:
+
    ```bash
-   npm install
+   docker compose exec api python manage.py sync_content
    ```
 
-3. **Iniciar el servidor de desarrollo**:
-   ```bash
-   npm run dev
-   ```
-   Abre [http://localhost:5173](http://localhost:5173) en tu navegador para ver la aplicación activa.
+## Pruebas
 
-4. **Compilar para producción**:
-   ```bash
-   npm run build
-   ```
-   Esto generará los archivos optimizados dentro de la carpeta `dist/` listos para ser desplegados en cualquier hosting web.
+```bash
+docker compose exec api python manage.py test
+docker compose exec web npm run build
+```
 
----
+## Limitaciones conocidas de la fase 0
 
-## 📁 Estructura del Proyecto
-
-* `src/components/Navbar.jsx` - Barra de navegación con selector de tema persistente.
-* `src/components/Footer.jsx` - Pie de página con créditos institucionales.
-* `src/components/Home.jsx` - Página de bienvenida atractiva al portal.
-* `src/components/LogarithmsModule.jsx` - Módulo principal (teoría, ejemplos, práctica rápida, quiz, video y PDF).
-* `src/components/LogCalculator.jsx` - Calculadora interactiva que detalla los pasos.
-* `src/components/MathFormula.jsx` - Componente de renderizado de KaTeX seguro y reactivo.
-* `src/index.css` - Configuración global de temas, fuentes de Google (Outfit & Plus Jakarta Sans) y barras de desplazamiento personalizadas.
-
----
-
-Universidad del Valle - 2026
+- Las guías se empaquetan con el frontend, así que una guía con fecha de publicación futura no se muestra en la plataforma, pero su código sí viaja en el paquete. Para material de evaluación esto se resuelve en la fase 2, cuando el contenido calificable se sirva desde la API.
+- La práctica final (`<PracticeQuiz>`) califica en el navegador y no guarda la nota; se reemplaza por el motor de quices en la fase 2.
+- La importación de listas de estudiantes desde Excel o CSV llega en la fase 1; por ahora los grupos y estudiantes se crean desde el administrador.

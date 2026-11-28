@@ -1,0 +1,114 @@
+---
+id: mb-log-01
+titulo: "Fase 1: definición de logaritmo"
+curso: matematica-basica
+tipo: guia
+unidad: Logaritmos
+orden: 1
+---
+
+import taller from './talleres/taller_definicion_logaritmos.pdf?url'
+
+# Fase 1: definición de logaritmo
+
+Comienza entendiendo qué es un logaritmo, cómo se relaciona con las potencias y qué reglas deben cumplir la base y el argumento.
+
+## Qué es un logaritmo
+
+El logaritmo es la operación inversa de la potenciación. Calcular un logaritmo consiste en encontrar el exponente $y$ al que hay que elevar una base $b$ para obtener un número $x$.
+
+$$
+\log_{b}(x) = y \iff b^{y} = x
+$$
+
+## Partes del logaritmo
+
+| Parte | Qué es | Condición |
+| --- | --- | --- |
+| Base $b$ | El número que se eleva | $b > 0$ y $b \neq 1$ |
+| Argumento $x$ | El resultado de la potencia | $x > 0$ |
+| Logaritmo $y$ | El exponente que buscamos | Cualquier número real |
+
+<Callout tipo="importante" titulo="¿Por qué la base no puede ser 1?">
+  Porque $1^{y} = 1$ para cualquier exponente: con base 1 nunca se obtiene otro número distinto de 1.
+</Callout>
+
+## Visualizador de la definición
+
+Mueve los deslizadores para cambiar la base y el exponente. Observa cómo cambia el argumento y cómo se escribe la misma relación en forma exponencial y logarítmica.
+
+<DefinitionExplorer />
+
+## Ejemplos resueltos
+
+### Ejemplos básicos
+
+- $\log_{2}(8) = 3$, porque $2^{3} = 8$.
+- $\log_{3}(9) = 2$, porque $3^{2} = 9$.
+- $\log_{10}(1000) = 3$, porque $10^{3} = 1000$.
+
+### Argumentos fraccionarios
+
+Una fracción con numerador 1 indica un exponente negativo.
+
+- $\log_{2}\left(\tfrac{1}{2}\right) = -1$, porque $2^{-1} = \tfrac{1}{2}$.
+- $\log_{5}\left(\tfrac{1}{25}\right) = -2$, porque $25 = 5^{2}$ y $5^{-2} = \tfrac{1}{25}$.
+- $\log_{3}\left(\tfrac{1}{27}\right) = -3$, porque $3^{-3} = \tfrac{1}{3^{3}} = \tfrac{1}{27}$.
+
+### Casos especiales
+
+- $\log_{8}(1) = 0$: toda base válida elevada a 0 da 1 ($8^{0} = 1$).
+- $\log_{6}(6) = 1$: toda base elevada a 1 es ella misma ($6^{1} = 6$).
+- $\log_{10}(0.1) = -1$: $0.1 = \tfrac{1}{10} = 10^{-1}$.
+
+## Calentamiento rápido
+
+Tres preguntas para comprobar que dominas la definición antes de la práctica final. Puedes intentarlas las veces que quieras.
+
+<QuickCheck id="mb-log-01-c1" pregunta="¿Cuál es el valor exacto del logaritmo?" formula="\log_{2}(64)" opciones={["32", "6", "8"]} correcta={1} pista="Busca un exponente: ¿cuántas veces multiplicas 2 por sí mismo para llegar a 64?">
+  Elevamos la base $2$ al exponente $6$ para obtener $64$: $2^{6} = 64$.
+</QuickCheck>
+
+<QuickCheck id="mb-log-01-c2" pregunta="Calcula usando exponentes negativos:" formula="\log_{4}\left(\frac{1}{4}\right)" opciones={["-1", "1", "0"]} correcta={0} pista="Las fracciones con numerador 1 indican exponentes negativos.">
+  El exponente negativo da el recíproco: $4^{-1} = \tfrac{1}{4}$.
+</QuickCheck>
+
+<QuickCheck id="mb-log-01-c3" pregunta="¿Cómo se escribe en forma exponencial?" formula="\log_{5}(x) = 2" opciones={["5^{2} = x", "2^{5} = x", "x^{2} = 5"]} correcta={0} pista="Recuerda: log_b(x) = y equivale a b^y = x.">
+  La base es $5$, el exponente es $2$ y el resultado es el argumento $x$.
+</QuickCheck>
+
+## Clase en video
+
+<Video youtube="PBbqvd_QB3M" titulo="Concepto y definición de logaritmo" />
+
+## Calculadora de pasos
+
+Úsala para comprobar tus resultados: escribe una base y un número y mira el procedimiento.
+
+<LogCalculator />
+
+## Práctica final
+
+Cinco preguntas para resolver sin calculadora. Cada respuesta trae su explicación paso a paso.
+
+<PracticeQuiz id="mb-log-01-practica">
+  <Pregunta enunciado="¿Qué igualdad es la forma exponencial equivalente de este logaritmo?" formula="\log_{2}(32) = 5" opciones={["2^{5} = 32", "5^{2} = 32", "32^{2} = 5", "2 \\cdot 5 = 32"]} correcta={0}>
+    Por definición, $\log_b(x) = y \iff b^y = x$. La base es $2$, el exponente es $5$ y el resultado es $32$, así que $2^{5} = 32$.
+  </Pregunta>
+  <Pregunta enunciado="Calcula mentalmente el valor exacto:" formula="\log_{3}(81)" opciones={["3", "9", "4", "27"]} correcta={2}>
+    Buscamos $y$ tal que $3^{y} = 81$. Multiplicando: $3 \cdot 3 = 9$, $9 \cdot 3 = 27$, $27 \cdot 3 = 81$. Son cuatro factores, así que $3^{4} = 81$ y el logaritmo es $4$.
+  </Pregunta>
+  <Pregunta enunciado="Determina el valor cuando el argumento es una fracción:" formula="\log_{5}\left(\frac{1}{25}\right)" opciones={["-2", "2", "-5", "\\tfrac{1}{5}"]} correcta={0}>
+    Como $25 = 5^{2}$, la fracción es $\tfrac{1}{5^{2}} = 5^{-2}$. Por tanto, el logaritmo es $-2$.
+  </Pregunta>
+  <Pregunta enunciado="Según las condiciones de la base y del argumento, ¿cuál de estos logaritmos NO está definido en los números reales?" opciones={["\\log_{3}(9)", "\\log_{1}(5)", "\\log_{2}(0.5)", "\\log_{10}(10)"]} correcta={1}>
+    La base debe cumplir $b > 0$ y $b \neq 1$. Con base $1$ siempre se obtiene $1^{y} = 1$, así que es imposible llegar al argumento $5$.
+  </Pregunta>
+  <Pregunta enunciado="Calcula la suma usando los casos especiales:" formula="\log_{4}(4) + \log_{2}(1)" opciones={["4", "0", "1", "5"]} correcta={2}>
+    $\log_{4}(4) = 1$ porque $4^{1} = 4$, y $\log_{2}(1) = 0$ porque $2^{0} = 1$. La suma es $1 + 0 = 1$.
+  </Pregunta>
+</PracticeQuiz>
+
+## Taller
+
+<Taller href={taller} titulo="Taller 1: definición de logaritmos" archivo="taller_definicion_logaritmos.pdf" />
